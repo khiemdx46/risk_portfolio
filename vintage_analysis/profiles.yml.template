@@ -1,0 +1,64 @@
+# dbt profiles.yml template
+# IMPORTANT: DO NOT COMMIT THIS FILE WITH REAL CREDENTIALS
+# Copy this as a template and fill in your actual database credentials
+
+# Example for PostgreSQL
+vintage_analysis:
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: your_username
+      password: your_password
+      port: 5432
+      dbname: your_database
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+
+    prod:
+      type: postgres
+      host: production_host
+      user: prod_username
+      password: prod_password
+      port: 5432
+      dbname: production_database
+      schema: public
+      threads: 8
+
+  target: dev
+
+# Example for DuckDB (local development)
+# vintage_analysis:
+#   outputs:
+#     dev:
+#       type: duckdb
+#       path: './vintage_analysis.duckdb'
+#       threads: 4
+#   target: dev
+
+# Example for BigQuery
+# vintage_analysis:
+#   outputs:
+#     dev:
+#       type: bigquery
+#       method: service-account
+#       project: your-gcp-project
+#       dataset: vintage_analysis_dev
+#       keyfile: /path/to/service-account-key.json
+#       threads: 4
+#   target: dev
+
+# Example for Snowflake
+# vintage_analysis:
+#   outputs:
+#     dev:
+#       type: snowflake
+#       account: your_account
+#       user: your_username
+#       password: your_password
+#       database: VINTAGE_ANALYSIS
+#       schema: DEV
+#       warehouse: COMPUTE_WH
+#       threads: 4
+#   target: dev

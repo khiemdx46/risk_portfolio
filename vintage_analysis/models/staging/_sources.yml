@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: bureau_balance
+        columns:
+          - name: SK_ID_BUREAU
+            tests: [not_null]
+          - name: MONTHS_BALANCE
+            tests: [not_null]
+          - name: STATUS
+            tests: [not_null]
+
+      - name: bureau
+        columns:
+          - name: SK_ID_BUREAU
+            tests: [not_null, unique]
+          - name: SK_ID_CURR
+            tests: [not_null]
+
+      - name: application_train
+        columns:
+          - name: SK_ID_CURR
+            tests: [not_null, unique]

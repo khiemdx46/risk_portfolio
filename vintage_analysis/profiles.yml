@@ -1,0 +1,24 @@
+vintage_analysis:
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: khiemdx
+      port: 5432
+      dbname: vintage_db
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+
+    prod:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: khiemdx
+      port: 5432
+      dbname: vintage_db
+      schema: public
+      threads: 8
+
+  target: dev

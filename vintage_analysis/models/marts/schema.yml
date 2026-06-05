@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fct_vintage_cohort_matrix
+    description: "Bảng mart cuối cùng chứa Cumulative Default Rate theo Cohort và MOB"
+    columns:
+      - name: open_month
+        description: "Cohort - tháng mở khoản vay"
+        tests: [not_null]
+      - name: mob
+        description: "Months on Books - tuổi khoản vay"
+        tests: [not_null]
+      - name: total_loans
+        description: "Tổng số khoản vay của cohort"
+      - name: new_bad_count
+        description: "Khoản mới phát sinh xấu tại MOB này"
+      - name: cumulative_bad_count
+        description: "Tổng khoản xấu lũy kế đến MOB này"
+      - name: cumulative_default_rate
+        description: "Tỷ lệ nợ xấu lũy kế (0 → 1)"
+        tests:
+          - assert_rate_between_0_and_1

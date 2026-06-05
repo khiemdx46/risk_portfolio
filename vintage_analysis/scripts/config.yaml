@@ -1,0 +1,14 @@
+# PostgreSQL Connection Configuration
+postgres_url: "postgresql://postgres:khiemdx@localhost:5432/vintage_db"
+
+# CSV directory
+csv_dir: "data/raw"
+
+# Target schema in PostgreSQL
+schema: "raw"
+
+# (Optional) Mapping of CSV filenames to table names
+csv_table_mapping:
+  bureau_balance.csv: bureau_balance
+  bureau.csv: bureau
+  application_train.csv: application_train
